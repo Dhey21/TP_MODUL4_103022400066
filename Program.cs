@@ -23,6 +23,48 @@
     }
 }
 
+class DoorMachine
+{
+    enum State { Terkunci, Terbuka }
+
+    private State currentState;
+
+    public DoorMachine()
+    {
+        currentState = State.Terkunci;
+        Console.WriteLine("[DoorMachine] State awal: Terkunci");
+        Console.WriteLine("Pintu terkunci");
+    }
+
+    public void BukaPintu()
+    {
+        if (currentState == State.Terkunci)
+        {
+            currentState = State.Terbuka;
+            Console.WriteLine("\n[Aksi: BukaPintu]");
+            Console.WriteLine("Pintu tidak terkunci");
+        }
+        else
+        {
+            Console.WriteLine("\n[Aksi: BukaPintu] Pintu sudah terbuka.");
+        }
+    }
+
+    public void KunciPintu()
+    {
+        if (currentState == State.Terbuka)
+        {
+            currentState = State.Terkunci;
+            Console.WriteLine("\n[Aksi: KunciPintu]");
+            Console.WriteLine("Pintu terkunci");
+        }
+        else
+        {
+            Console.WriteLine("\n[Aksi: KunciPintu] Pintu sudah terkunci.");
+        }
+    }
+}
+
 class Program
 {
     static void Main(string[] args)
@@ -42,5 +84,13 @@ class Program
             int kode = kp.getKodePos(kel);
             Console.WriteLine($"{kel,-15} | {kode}");
         }
+        DoorMachine door = new DoorMachine();
+
+        
+        door.BukaPintu();   
+        door.KunciPintu();  
+        door.BukaPintu();   
+        door.BukaPintu();   
+        door.KunciPintu();  
     }
 }
